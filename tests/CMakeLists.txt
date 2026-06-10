@@ -11,6 +11,10 @@ add_executable(imagerr_tests
   core/hf_download_test.cpp
   tokenizer/tokenizer_test.cpp
   scheduler/flow_match_test.cpp
+  text/qwen3_encoder_test.cpp
+  model/dit_test.cpp
+  vae/vae_test.cpp
+  runtime/pipeline_test.cpp
 )
 target_include_directories(imagerr_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(imagerr_tests PRIVATE doctest::doctest imagerr_core)

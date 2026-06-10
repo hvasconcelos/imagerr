@@ -276,9 +276,9 @@ def main():
 
         def vae_enc_hook(module, hook_args, hook_kwargs, output):
             out = output[0] if isinstance(output, tuple) else output
-            if hasattr(out, "latent_dist"):
-                out = out.latent_dist.mode()
-            vae_enc_caps.setdefault("ref_latents_raw", out.detach().clone())
+            vae_enc_caps.setdefault("ref_moments_raw", out.detach().clone())
+            if hook_args:
+                vae_enc_caps.setdefault("encode_input", hook_args[0].detach().clone())
 
         enc_handle = pipe.vae.encoder.register_forward_hook(vae_enc_hook, with_kwargs=True)
 
@@ -310,8 +310,12 @@ def main():
         if "img_ids" in kw and isinstance(kw["img_ids"], torch.Tensor):
             dump.save("edit_img_ids", kw["img_ids"])
         dump.save("edit_dit_out_step0", call0["output"])
-        if "ref_latents_raw" in vae_enc_caps:
-            dump.save("edit_ref_latents_raw", vae_enc_caps["ref_latents_raw"])
+        if "encode_input" in vae_enc_caps:
+            dump.save("edit_vae_encode_input", vae_enc_caps["encode_input"])
+            # The posterior mode the pipeline actually consumes (argmax mode).
+            with torch.no_grad():
+                mode = pipe.vae.encode(vae_enc_caps["encode_input"]).latent_dist.mode()
+            dump.save("edit_ref_latents_mode", mode)
         for i, lat in enumerate(step_latents):
             dump.save(f"edit_latents_step{i}", lat)
         dump.save("edit_image", (edit_result.images[0] * 255.0).round().astype(np.uint8))

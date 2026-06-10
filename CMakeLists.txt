@@ -51,6 +51,12 @@ add_library(imagerr_core STATIC
   src/tokenizer/bpe.cpp
   src/tokenizer/tokenizer.cpp
   src/scheduler/flow_match.cpp
+  src/text/qwen3_encoder.cpp
+  src/model/rope4d.cpp
+  src/model/dit.cpp
+  src/vae/vae.cpp
+  src/image/image_io.cpp
+  src/runtime/pipeline.cpp
 )
 target_include_directories(imagerr_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 # stb headers are used only inside src/image/image_io.cpp, so they stay a
