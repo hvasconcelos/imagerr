@@ -86,7 +86,8 @@ TEST_CASE("pipeline: fixture-noise trajectory matches diffusers (self-skips)") {
   mx::array latents = pipe.denoise(text_emb, side, side, opts, {}, {});
   mx::eval(latents);
 
-  // Per-step error grows with bf16 accumulation; gate the final state.
-  imagerr::test::assert_close(latents, imagerr::test::load_npy("latents_step3.npy"), 1e-1f,
-                              1e-1f);
+  // Per-step error grows with bf16 accumulation; gate the final state
+  // statistically (DiT-isolated: the text embedding comes from the fixture).
+  imagerr::test::assert_stats(latents, imagerr::test::load_npy("latents_step3.npy"), 0.995f,
+                              0.10f);
 }

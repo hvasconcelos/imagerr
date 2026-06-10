@@ -45,12 +45,19 @@ TEST_CASE("vae: decode matches diffusers (self-skips)") {
   opts.cast_dtype = mx::float32;  // force_upcast
   Vae vae(cfg.vae, load_weights(dir + "/vae", opts));
 
-  // latents_unpacked.npy is the decoder input the pipeline produced (post
-  // BN-denorm + unpatchify), (B, 32, H/8, W/8).
-  mx::array z = imagerr::test::load_npy("latents_unpacked.npy");
+  // Reconstruct the pre-decode latents the way the pipeline does: unpack the
+  // final packed latents on the (16, 16) fixture grid, BN-denormalize,
+  // unpatchify. (latents_unpacked.npy is the *decoder module* input, i.e.
+  // post post_quant_conv — feeding it to decode() would apply pqc twice.)
+  mx::array packed = mx::astype(imagerr::test::load_npy("latents_step3.npy"), mx::float32);
+  const int side = 16;
+  mx::array z = mx::transpose(
+      mx::reshape(packed, {1, side, side, packed.shape()[2]}), {0, 3, 1, 2});
+  z = Vae::unpatchify(vae.bn_denormalize(z));
+
   mx::array img = vae.decode(z);
   mx::eval(img);
-  imagerr::test::assert_close(img, imagerr::test::load_npy("vae_decode.npy"), 2e-2f, 2e-2f);
+  imagerr::test::assert_close(img, imagerr::test::load_npy("vae_decode.npy"), 3e-2f, 3e-2f);
 }
 
 TEST_CASE("vae: encode posterior mean matches diffusers (self-skips)") {

@@ -135,11 +135,60 @@ inline int first_token_mismatch(const std::vector<int>& actual, const std::vecto
   return -1;
 }
 
+// Statistical closeness for bf16-accumulated stages: Pearson correlation and
+// normalized MAE (mean |a-b| / mean |b|). Deep transformer stacks accumulate
+// rounding differences that make elementwise rtol/atol gates brittle on
+// outlier activations (attention sinks reach |x| in the thousands), while
+// genuine layout/ordering bugs crater the correlation. mlxforge's analogous
+// lesson: compare argmax, not raw fp16 logits.
+inline CompareResult compare_stats(const mx::array& actual, const mx::array& expected,
+                                   float min_corr, float max_nmae) {
+  if (actual.shape() != expected.shape()) {
+    return {false, "shape mismatch: actual " + shape_str(actual.shape()) + " vs expected " +
+                       shape_str(expected.shape())};
+  }
+  mx::array a = mx::contiguous(mx::astype(actual, mx::float32));
+  mx::array b = mx::contiguous(mx::astype(expected, mx::float32));
+  mx::eval(a, b);
+  const float* pa = a.data<float>();
+  const float* pb = b.data<float>();
+  const int64_t n = static_cast<int64_t>(a.size());
+
+  double sum_a = 0, sum_b = 0, sum_ab = 0, sum_a2 = 0, sum_b2 = 0, sum_abs_d = 0, sum_abs_b = 0;
+  for (int64_t i = 0; i < n; ++i) {
+    const double av = pa[i], bv = pb[i];
+    sum_a += av;
+    sum_b += bv;
+    sum_ab += av * bv;
+    sum_a2 += av * av;
+    sum_b2 += bv * bv;
+    sum_abs_d += std::abs(av - bv);
+    sum_abs_b += std::abs(bv);
+  }
+  const double cov = sum_ab / n - (sum_a / n) * (sum_b / n);
+  const double var_a = sum_a2 / n - (sum_a / n) * (sum_a / n);
+  const double var_b = sum_b2 / n - (sum_b / n) * (sum_b / n);
+  const double corr = cov / std::sqrt(std::max(var_a * var_b, 1e-30));
+  const double nmae = (sum_abs_d / n) / std::max(sum_abs_b / n, 1e-12);
+
+  std::ostringstream os;
+  os << "corr=" << corr << " (min " << min_corr << "), nmae=" << nmae << " (max " << max_nmae
+     << ")";
+  return {corr >= min_corr && nmae <= max_nmae, os.str()};
+}
+
 // doctest wrappers --------------------------------------------------------
 
 inline void assert_close(const mx::array& actual, const mx::array& expected, float rtol = 1e-2f,
                          float atol = 1e-2f) {
   CompareResult r = compare_close(actual, expected, rtol, atol);
+  INFO(r.message);
+  CHECK(r.ok);
+}
+
+inline void assert_stats(const mx::array& actual, const mx::array& expected, float min_corr,
+                         float max_nmae) {
+  CompareResult r = compare_stats(actual, expected, min_corr, max_nmae);
   INFO(r.message);
   CHECK(r.ok);
 }

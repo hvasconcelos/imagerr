@@ -1,0 +1,327 @@
+{
+  "_meta": {
+    "argv": [
+      "--edit"
+    ],
+    "diffusers_version": "0.39.0.dev0",
+    "edit_prompt": "make the cube green",
+    "prompt": "a photo of a red cube on a blue table",
+    "repo": "black-forest-labs/FLUX.2-klein-4B",
+    "seed": 0,
+    "size": 256,
+    "steps": 4,
+    "taps": [
+      9,
+      18,
+      27
+    ],
+    "torch_version": "2.12.0"
+  },
+  "_scheduler_config": {
+    "_class_name": "FlowMatchEulerDiscreteScheduler",
+    "_diffusers_version": "0.37.0.dev0",
+    "base_image_seq_len": 256,
+    "base_shift": 0.5,
+    "invert_sigmas": false,
+    "max_image_seq_len": 4096,
+    "max_shift": 1.15,
+    "num_train_timesteps": 1000,
+    "shift": 3.0,
+    "shift_terminal": null,
+    "stochastic_sampling": false,
+    "time_shift_type": "exponential",
+    "use_beta_sigmas": false,
+    "use_dynamic_shifting": true,
+    "use_exponential_sigmas": false,
+    "use_karras_sigmas": false
+  },
+  "chat_ids": {
+    "dtype": "int32",
+    "shape": [
+      1,
+      512
+    ]
+  },
+  "dit_out_step0": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      256,
+      128
+    ]
+  },
+  "double0_out0": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      512,
+      3072
+    ]
+  },
+  "double0_out1": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      256,
+      3072
+    ]
+  },
+  "double4_out0": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      512,
+      3072
+    ]
+  },
+  "double4_out1": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      256,
+      3072
+    ]
+  },
+  "edit_dit_out_step0": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      512,
+      128
+    ]
+  },
+  "edit_image": {
+    "dtype": "uint8",
+    "shape": [
+      256,
+      256,
+      3
+    ]
+  },
+  "edit_img_ids": {
+    "dtype": "int64",
+    "shape": [
+      1,
+      512,
+      4
+    ]
+  },
+  "edit_latents_step0": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      256,
+      128
+    ]
+  },
+  "edit_latents_step1": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      256,
+      128
+    ]
+  },
+  "edit_latents_step2": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      256,
+      128
+    ]
+  },
+  "edit_latents_step3": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      256,
+      128
+    ]
+  },
+  "edit_packed_input": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      512,
+      128
+    ]
+  },
+  "edit_ref_latents_raw": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      64,
+      32,
+      32
+    ]
+  },
+  "image": {
+    "dtype": "uint8",
+    "shape": [
+      256,
+      256,
+      3
+    ]
+  },
+  "img_ids": {
+    "dtype": "int64",
+    "shape": [
+      1,
+      256,
+      4
+    ]
+  },
+  "init_latents": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      256,
+      128
+    ]
+  },
+  "latents_step0": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      256,
+      128
+    ]
+  },
+  "latents_step1": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      256,
+      128
+    ]
+  },
+  "latents_step2": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      256,
+      128
+    ]
+  },
+  "latents_step3": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      256,
+      128
+    ]
+  },
+  "latents_unpacked": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      32,
+      32,
+      32
+    ]
+  },
+  "rope_cos": {
+    "dtype": "float32",
+    "shape": [
+      256,
+      128
+    ]
+  },
+  "rope_sin": {
+    "dtype": "float32",
+    "shape": [
+      256,
+      128
+    ]
+  },
+  "sigmas": {
+    "dtype": "float32",
+    "shape": [
+      5
+    ]
+  },
+  "single0_out0": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      768,
+      3072
+    ]
+  },
+  "single19_out0": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      768,
+      3072
+    ]
+  },
+  "temb": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      3072
+    ]
+  },
+  "text_emb": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      512,
+      7680
+    ]
+  },
+  "text_h18": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      512,
+      2560
+    ]
+  },
+  "text_h27": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      512,
+      2560
+    ]
+  },
+  "text_h9": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      512,
+      2560
+    ]
+  },
+  "timestep_step0": {
+    "dtype": "float32",
+    "shape": [
+      1
+    ]
+  },
+  "timesteps": {
+    "dtype": "float32",
+    "shape": [
+      4
+    ]
+  },
+  "txt_ids": {
+    "dtype": "int64",
+    "shape": [
+      1,
+      512,
+      4
+    ]
+  },
+  "vae_decode": {
+    "dtype": "float32",
+    "shape": [
+      1,
+      3,
+      256,
+      256
+    ]
+  }
+}

@@ -30,6 +30,8 @@ mx::array Qwen3Encoder::linear(const mx::array& x, const std::string& key) const
 }
 
 mx::array Qwen3Encoder::rms_norm(const mx::array& x, const mx::array& w) const {
+  // Validated equivalent to HF Qwen3RMSNorm's rounding (hand-rolling the
+  // round-before-weight-multiply order produced bit-identical drift stats).
   return mx::fast::rms_norm(x, std::optional<mx::array>(w), cfg_.rms_norm_eps);
 }
 
