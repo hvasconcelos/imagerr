@@ -1,8 +1,8 @@
-# imagerr
+# pictor
 
 FLUX.2 [klein] 4B inference engine in C++17 on Apple MLX (Metal): text→image and
-(text+images)→image editing. The product is `libimagerr.dylib` (stable C ABI,
-`src/capi/imagerr.h`); the CLI and HTTP server are QA harnesses. Sibling project:
+(text+images)→image editing. The product is `libpictor.dylib` (stable C ABI,
+`src/capi/pictor.h`); the CLI and HTTP server are QA harnesses. Sibling project:
 `~/Desktop/layerx/Code/mlxforge` (LLM engine) — several modules are vendored from
 it (marked `// Vendored from mlxforge`); port upstream fixes manually.
 

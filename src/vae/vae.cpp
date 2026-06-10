@@ -9,7 +9,7 @@
 
 namespace mx = mlx::core;
 
-namespace imagerr {
+namespace pictor {
 
 namespace {
 constexpr float kNormEps = 1e-6f;  // GroupNorm eps in diffusers vae.py
@@ -178,4 +178,4 @@ mx::array Vae::unpatchify(const mx::array& z) {
   return mx::reshape(v, {B, C4 / 4, H * 2, W * 2});
 }
 
-}  // namespace imagerr
+}  // namespace pictor

@@ -9,7 +9,7 @@
 
 #include "core/env.h"
 
-namespace imagerr {
+namespace pictor {
 namespace log {
 
 namespace {
@@ -23,27 +23,27 @@ void init() {
     std::vector<spdlog::sink_ptr> sinks;
     sinks.push_back(std::make_shared<spdlog::sinks::stderr_color_sink_mt>());
 
-    const std::string file = env_or("IMAGERR_LOG_FILE", "");
+    const std::string file = env_or("PICTOR_LOG_FILE", "");
     if (!file.empty()) {
       // Append (don't truncate) so logs across runs accumulate.
       sinks.push_back(std::make_shared<spdlog::sinks::basic_file_sink_mt>(file, /*truncate=*/false));
     }
 
-    auto logger = std::make_shared<spdlog::logger>("imagerr", sinks.begin(), sinks.end());
+    auto logger = std::make_shared<spdlog::logger>("pictor", sinks.begin(), sinks.end());
 
     // from_str returns `off` for an unrecognized string; fall back to info so a
     // typo doesn't silence the engine.
-    const std::string level_str = env_or("IMAGERR_LOG_LEVEL", "info");
+    const std::string level_str = env_or("PICTOR_LOG_LEVEL", "info");
     auto level = spdlog::level::from_str(level_str);
     if (level == spdlog::level::off && level_str != "off") level = spdlog::level::info;
     logger->set_level(level);
     logger->flush_on(spdlog::level::warn);
 
-    logger->set_pattern(env_or("IMAGERR_LOG_PATTERN", "[%D %H:%M:%S.%e] [%^%l%$] %v"));
+    logger->set_pattern(env_or("PICTOR_LOG_PATTERN", "[%D %H:%M:%S.%e] [%^%l%$] %v"));
 
     spdlog::set_default_logger(logger);
   });
 }
 
 }  // namespace log
-}  // namespace imagerr
+}  // namespace pictor

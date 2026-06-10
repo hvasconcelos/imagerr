@@ -19,7 +19,7 @@
 
 #include "runtime/pipeline.h"
 
-namespace imagerr {
+namespace pictor {
 
 struct EngineOptions {
   // 0 = load checkpoint dtype; 4 or 8 = quantize linear weights at load (M7).
@@ -71,4 +71,4 @@ class Engine {
   std::thread worker_;
 };
 
-}  // namespace imagerr
+}  // namespace pictor

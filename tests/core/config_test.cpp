@@ -5,7 +5,7 @@
 
 #include "core/config.h"
 
-using namespace imagerr;
+using namespace pictor;
 
 namespace {
 const char* kTransformerJson = R"({
@@ -128,7 +128,7 @@ TEST_CASE("config: missing required field throws with the field name") {
 }
 
 TEST_CASE("config: from_dir loads the real klein snapshot (self-skips if absent)") {
-  const std::string dir = IMAGERR_MODEL_DIR_KLEIN;
+  const std::string dir = PICTOR_MODEL_DIR_KLEIN;
   if (dir.empty()) return;  // model not downloaded; skip
   auto c = PipelineConfig::from_dir(dir);
   CHECK(c.pipeline_class == "Flux2KleinPipeline");

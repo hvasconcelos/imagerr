@@ -16,14 +16,14 @@
 
 #include <string>
 
-namespace imagerr {
+namespace pictor {
 
 // Resolve `spec` to a local model directory, downloading from the Hub if needed.
 // Resolution order:
 //   1. an existing directory containing model_index.json       -> use as-is
 //   2. an existing HF-style parent dir (.../models--org--name) -> its snapshot
 //   3. a repo id already in the HF hub cache                   -> that snapshot
-//   4. a repo id already in the imagerr cache                  -> that download
+//   4. a repo id already in the pictor cache                  -> that download
 //   5. a repo id not cached anywhere                           -> download it
 // Throws std::runtime_error if `spec` is neither a usable directory nor a
 // well-formed repo id, or on download failure.
@@ -47,7 +47,7 @@ std::string hf_cache_snapshot_dir(const std::string& hub_cache_root, const std::
 // ~/.cache/huggingface/hub.
 std::string hf_hub_cache_root();
 
-// imagerr's own download cache root: $IMAGERR_CACHE, else ~/.cache/imagerr.
-std::string imagerr_cache_root();
+// pictor's own download cache root: $PICTOR_CACHE, else ~/.cache/pictor.
+std::string pictor_cache_root();
 
-}  // namespace imagerr
+}  // namespace pictor

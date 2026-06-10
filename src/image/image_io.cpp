@@ -15,7 +15,7 @@
 
 namespace mx = mlx::core;
 
-namespace imagerr {
+namespace pictor {
 
 DecodedImage decode_image(const uint8_t* data, size_t len) {
   int w = 0, h = 0, channels = 0;
@@ -72,4 +72,4 @@ void write_png(const std::string& path, const uint8_t* rgb, int width, int heigh
   }
 }
 
-}  // namespace imagerr
+}  // namespace pictor

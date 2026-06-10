@@ -14,7 +14,7 @@
 
 #include "tokenizer/bpe.h"
 
-namespace imagerr {
+namespace pictor {
 
 struct PaddedIds {
   std::vector<int> ids;  // length == max_len (right-padded / truncated)
@@ -44,4 +44,4 @@ class Tokenizer {
   int pad_id_ = -1;  // <|endoftext|>
 };
 
-}  // namespace imagerr
+}  // namespace pictor

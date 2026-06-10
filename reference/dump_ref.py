@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Golden-reference dump for the imagerr C++ engine.
+"""Golden-reference dump for the pictor C++ engine.
 
 Runs the diffusers Flux2KleinPipeline on the *exact* repo the C++ engine loads
 (black-forest-labs/FLUX.2-klein-4B) and emits .npy tensors that gate every

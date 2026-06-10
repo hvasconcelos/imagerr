@@ -10,7 +10,7 @@
 
 namespace mx = mlx::core;
 
-namespace imagerr {
+namespace pictor {
 
 namespace {
 // Compute dtype: the checkpoint ships bf16 and the reference runs bf16.
@@ -237,4 +237,4 @@ mx::array Flux2Dit::forward(const mx::array& hidden, const mx::array& text_emb,
   return linear(img_out, "proj_out.weight");
 }
 
-}  // namespace imagerr
+}  // namespace pictor

@@ -2,8 +2,8 @@ prefix=@CMAKE_INSTALL_PREFIX@
 libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
 includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
 
-Name: imagerr
+Name: pictor
 Description: FLUX.2 klein image generation engine on Apple MLX (C ABI)
 Version: 0.1.0
-Libs: -L${libdir} -limagerr
+Libs: -L${libdir} -lpictor
 Cflags: -I${includedir}

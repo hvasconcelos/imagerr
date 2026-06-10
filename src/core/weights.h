@@ -17,7 +17,7 @@
 #include "core/config.h"
 #include "mlx/array.h"
 
-namespace imagerr {
+namespace pictor {
 
 // Canonicalize a raw safetensors key. Returns the canonical key, or nullopt to
 // drop the tensor (buffers we never use, e.g. BatchNorm's num_batches_tracked).
@@ -78,4 +78,4 @@ Weights load_weights(const std::string& component_dir, const LoadOptions& opts =
 size_t quantize_weights(Weights& w, const QuantParams& params,
                         const std::function<bool(const std::string&)>& eligible);
 
-}  // namespace imagerr
+}  // namespace pictor

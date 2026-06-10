@@ -1,5 +1,5 @@
-// C ABI implementation: thin exception-safe wrappers over imagerr::Engine.
-#include "capi/imagerr.h"
+// C ABI implementation: thin exception-safe wrappers over pictor::Engine.
+#include "capi/pictor.h"
 
 #include <cstdlib>
 #include <cstring>
@@ -22,9 +22,9 @@ void set_err(char** err, const std::string& message) {
   if (err) *err = dup_string(message);
 }
 
-imagerr::GenerateOptions to_options(const imagerr_gen_opts* opts, imagerr_progress_cb cb,
+pictor::GenerateOptions to_options(const pictor_gen_opts* opts, pictor_progress_cb cb,
                                     void* user) {
-  imagerr::GenerateOptions o;
+  pictor::GenerateOptions o;
   if (opts) {
     if (opts->width > 0) o.width = opts->width;
     if (opts->height > 0) o.height = opts->height;
@@ -37,7 +37,7 @@ imagerr::GenerateOptions to_options(const imagerr_gen_opts* opts, imagerr_progre
   return o;
 }
 
-int deliver(const imagerr::ImageResult& img, unsigned char** out_pixels, int* out_width,
+int deliver(const pictor::ImageResult& img, unsigned char** out_pixels, int* out_width,
             int* out_height, char** err) {
   unsigned char* buf = static_cast<unsigned char*>(std::malloc(img.rgb.size()));
   if (!buf) {
@@ -53,31 +53,31 @@ int deliver(const imagerr::ImageResult& img, unsigned char** out_pixels, int* ou
 
 }  // namespace
 
-struct imagerr_engine {
-  imagerr::Engine impl;
-  imagerr_engine(const char* spec, const imagerr::EngineOptions& opts) : impl(spec, opts) {}
+struct pictor_engine {
+  pictor::Engine impl;
+  pictor_engine(const char* spec, const pictor::EngineOptions& opts) : impl(spec, opts) {}
 };
 
 extern "C" {
 
-const char* imagerr_version(void) { return imagerr::version(); }
+const char* pictor_version(void) { return pictor::version(); }
 
-int imagerr_abi_version(void) { return IMAGERR_ABI_VERSION; }
+int pictor_abi_version(void) { return PICTOR_ABI_VERSION; }
 
-void imagerr_string_free(char* s) { std::free(s); }
+void pictor_string_free(char* s) { std::free(s); }
 
-void imagerr_pixels_free(unsigned char* pixels) { std::free(pixels); }
+void pictor_pixels_free(unsigned char* pixels) { std::free(pixels); }
 
-imagerr_engine* imagerr_engine_create(const char* model_spec, const imagerr_engine_opts* opts,
+pictor_engine* pictor_engine_create(const char* model_spec, const pictor_engine_opts* opts,
                                       char** err) {
   if (!model_spec || !*model_spec) {
     set_err(err, "model_spec is required");
     return nullptr;
   }
   try {
-    imagerr::EngineOptions o;
+    pictor::EngineOptions o;
     if (opts) o.quantize_bits = opts->quantize_bits;
-    return new imagerr_engine(model_spec, o);
+    return new pictor_engine(model_spec, o);
   } catch (const std::exception& e) {
     set_err(err, e.what());
     return nullptr;
@@ -87,7 +87,7 @@ imagerr_engine* imagerr_engine_create(const char* model_spec, const imagerr_engi
   }
 }
 
-int imagerr_engine_ready(imagerr_engine* engine, char** err) {
+int pictor_engine_ready(pictor_engine* engine, char** err) {
   if (!engine) {
     set_err(err, "engine is NULL");
     return 0;
@@ -103,8 +103,8 @@ int imagerr_engine_ready(imagerr_engine* engine, char** err) {
   }
 }
 
-int imagerr_generate(imagerr_engine* engine, const char* prompt, const imagerr_gen_opts* opts,
-                     imagerr_progress_cb cb, void* user, unsigned char** out_pixels,
+int pictor_generate(pictor_engine* engine, const char* prompt, const pictor_gen_opts* opts,
+                     pictor_progress_cb cb, void* user, unsigned char** out_pixels,
                      int* out_width, int* out_height, char** err) {
   if (!engine || !prompt || !out_pixels) {
     set_err(err, "engine, prompt and out_pixels are required");
@@ -122,8 +122,8 @@ int imagerr_generate(imagerr_engine* engine, const char* prompt, const imagerr_g
   }
 }
 
-int imagerr_edit(imagerr_engine* engine, const char* prompt, const imagerr_image_input* images,
-                 size_t n_images, const imagerr_gen_opts* opts, imagerr_progress_cb cb,
+int pictor_edit(pictor_engine* engine, const char* prompt, const pictor_image_input* images,
+                 size_t n_images, const pictor_gen_opts* opts, pictor_progress_cb cb,
                  void* user, unsigned char** out_pixels, int* out_width, int* out_height,
                  char** err) {
   if (!engine || !prompt || !out_pixels || !images || n_images == 0) {
@@ -151,6 +151,6 @@ int imagerr_edit(imagerr_engine* engine, const char* prompt, const imagerr_image
   }
 }
 
-void imagerr_engine_free(imagerr_engine* engine) { delete engine; }
+void pictor_engine_free(pictor_engine* engine) { delete engine; }
 
 }  // extern "C"

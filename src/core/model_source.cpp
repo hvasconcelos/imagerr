@@ -10,13 +10,13 @@
 
 #include "core/env.h"
 #include "core/logging.h"
-#ifdef IMAGERR_ENABLE_HF_DOWNLOAD
+#ifdef PICTOR_ENABLE_HF_DOWNLOAD
 #include "core/hf_download.h"
 #endif
 
 namespace fs = std::filesystem;
 
-namespace imagerr {
+namespace pictor {
 
 namespace {
 
@@ -29,7 +29,7 @@ std::string hf_repo_dirname(const std::string& repo_id) {
   return d;
 }
 
-// "org/name" -> "org__name" for the flat imagerr download cache.
+// "org/name" -> "org__name" for the flat pictor download cache.
 std::string flat_cache_name(const std::string& repo_id) {
   std::string d;
   for (char c : repo_id) d += (c == '/') ? std::string("__") : std::string(1, c);
@@ -96,12 +96,12 @@ std::string hf_hub_cache_root() {
   return (fs::path(home) / ".cache" / "huggingface" / "hub").string();
 }
 
-std::string imagerr_cache_root() {
-  const std::string env = env_or("IMAGERR_CACHE", "");
+std::string pictor_cache_root() {
+  const std::string env = env_or("PICTOR_CACHE", "");
   if (!env.empty()) return env;
   const std::string home = home_dir();
-  if (home.empty()) return ".imagerr-cache";  // last resort if $HOME is unset
-  return (fs::path(home) / ".cache" / "imagerr").string();
+  if (home.empty()) return ".pictor-cache";  // last resort if $HOME is unset
+  return (fs::path(home) / ".cache" / "pictor").string();
 }
 
 std::string resolve_model_dir(const std::string& spec) {
@@ -134,21 +134,21 @@ std::string resolve_model_dir(const std::string& spec) {
       return hub_snap;
     }
 
-    // Reuse a prior imagerr download.
-    const std::string dest = (fs::path(imagerr_cache_root()) / flat_cache_name(spec)).string();
+    // Reuse a prior pictor download.
+    const std::string dest = (fs::path(pictor_cache_root()) / flat_cache_name(spec)).string();
     if (is_model_dir(dest)) {
       log::info("model: using cached download '{}'", dest);
       return dest;
     }
 
     // Download.
-#ifdef IMAGERR_ENABLE_HF_DOWNLOAD
+#ifdef PICTOR_ENABLE_HF_DOWNLOAD
     log::info("model: '{}' not cached; downloading to '{}'", spec, dest);
     return hf_download_repo(spec, dest);
 #else
     throw std::runtime_error("model: '" + spec +
                              "' is not cached locally and HuggingFace download is disabled "
-                             "(built without IMAGERR_ENABLE_HF_DOWNLOAD)");
+                             "(built without PICTOR_ENABLE_HF_DOWNLOAD)");
 #endif
   }
 
@@ -157,4 +157,4 @@ std::string resolve_model_dir(const std::string& spec) {
                            "repo id (expected 'org/name')");
 }
 
-}  // namespace imagerr
+}  // namespace pictor

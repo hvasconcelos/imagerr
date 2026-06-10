@@ -1,14 +1,14 @@
 # Quantization
 
-imagerr quantizes **at load**: the bf16 checkpoint is downloaded once and
+pictor quantizes **at load**: the bf16 checkpoint is downloaded once and
 `mx::quantize` (affine, group size 64) packs the eligible weights when the
 engine starts. Deterministic, no dependence on third-party repacked repos.
 
 ```sh
-imagerr-cli generate "..." --quantize 4      # or 8
+pictor-cli generate "..." --quantize 4      # or 8
 ```
 
-C ABI: `imagerr_engine_opts{ .quantize_bits = 4 }`.
+C ABI: `pictor_engine_opts{ .quantize_bits = 4 }`.
 
 ## What gets quantized
 

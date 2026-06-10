@@ -5,7 +5,7 @@
 #include "core/logging.h"
 #include "core/model_source.h"
 
-namespace imagerr {
+namespace pictor {
 
 Engine::Engine(const std::string& model_spec, const EngineOptions& opts) {
   log::init();
@@ -104,4 +104,4 @@ ImageResult Engine::edit(const std::string& prompt,
   return future.get();
 }
 
-}  // namespace imagerr
+}  // namespace pictor

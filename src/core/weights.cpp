@@ -15,7 +15,7 @@
 
 namespace mx = mlx::core;
 
-namespace imagerr {
+namespace pictor {
 
 namespace {
 
@@ -206,4 +206,4 @@ size_t quantize_weights(Weights& w, const QuantParams& params,
   return keys.size();
 }
 
-}  // namespace imagerr
+}  // namespace pictor

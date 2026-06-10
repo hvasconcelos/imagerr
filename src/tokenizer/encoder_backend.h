@@ -16,7 +16,7 @@
 #include <unordered_set>
 #include <vector>
 
-namespace imagerr {
+namespace pictor {
 
 class EncoderBackend {
  public:
@@ -37,4 +37,4 @@ class EncoderBackend {
   virtual const std::unordered_set<int>& special_ids() const = 0;
 };
 
-}  // namespace imagerr
+}  // namespace pictor

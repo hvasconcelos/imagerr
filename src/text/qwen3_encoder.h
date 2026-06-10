@@ -16,7 +16,7 @@
 #include "core/weights.h"
 #include "mlx/mlx.h"
 
-namespace imagerr {
+namespace pictor {
 
 class Qwen3Encoder {
  public:
@@ -45,4 +45,4 @@ class Qwen3Encoder {
   Weights w_;
 };
 
-}  // namespace imagerr
+}  // namespace pictor

@@ -5,7 +5,7 @@
 
 #include "core/hf_download.h"
 
-using namespace imagerr;
+using namespace pictor;
 
 namespace {
 // The actual klein repo file list (June 2026).

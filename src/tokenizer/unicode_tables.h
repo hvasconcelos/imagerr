@@ -10,7 +10,7 @@
 
 #include <cstdint>
 
-namespace imagerr::unicode {
+namespace pictor::unicode {
 
 struct Range {
   uint32_t lo;  // inclusive
@@ -236,5 +236,5 @@ inline bool is_letter(uint32_t cp) { return in_ranges(cp, kLetter); }      // \p
 inline bool is_number(uint32_t cp) { return in_ranges(cp, kNumber); }      // \p{N}
 inline bool is_whitespace(uint32_t cp) { return in_ranges(cp, kWhitespace); }  // \s
 
-}  // namespace imagerr::unicode
+}  // namespace pictor::unicode
 

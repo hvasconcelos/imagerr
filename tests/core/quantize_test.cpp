@@ -5,7 +5,7 @@
 #include "mlx/mlx.h"
 #include "support/reference.h"
 
-using namespace imagerr;
+using namespace pictor;
 namespace mx = mlx::core;
 
 TEST_CASE("quantize: packs eligible linears, leaves the rest dense") {

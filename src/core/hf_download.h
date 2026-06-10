@@ -18,7 +18,7 @@
 #include <string>
 #include <vector>
 
-namespace imagerr {
+namespace pictor {
 
 // Download `repo_id` (e.g. "black-forest-labs/FLUX.2-klein-4B") at `revision`
 // into `dest_dir`, creating it. Returns `dest_dir`. Throws std::runtime_error
@@ -39,4 +39,4 @@ std::vector<std::string> parse_repo_siblings(const std::string& model_info_json)
 // safetensors. Exposed for unit testing.
 std::vector<std::string> select_files_to_download(const std::vector<std::string>& siblings);
 
-}  // namespace imagerr
+}  // namespace pictor

@@ -3,7 +3,7 @@
 #include <cstdlib>
 #include <string>
 
-namespace imagerr {
+namespace pictor {
 
 std::string env_or(const char* key, const std::string& fallback) {
   const char* v = std::getenv(key);
@@ -15,4 +15,4 @@ long env_long(const char* key, long fallback) {
   return (v && *v) ? std::stol(v) : fallback;
 }
 
-}  // namespace imagerr
+}  // namespace pictor

@@ -5,11 +5,11 @@
 // Tiny helpers for reading environment-variable overrides. An unset *or empty*
 // value means "not provided" and falls back to the default — so e.g. `FOO=`
 // behaves the same as `FOO` being unset. Used by the logger, the model-source
-// resolver, and anywhere else honoring an IMAGERR_*/HF_* knob.
+// resolver, and anywhere else honoring an PICTOR_*/HF_* knob.
 
 #include <string>
 
-namespace imagerr {
+namespace pictor {
 
 // Returns the value of environment variable `key`, or `fallback` if it is unset
 // or empty.
@@ -19,4 +19,4 @@ std::string env_or(const char* key, const std::string& fallback);
 // throws std::invalid_argument if set to a non-numeric string.
 long env_long(const char* key, long fallback);
 
-}  // namespace imagerr
+}  // namespace pictor

@@ -1,5 +1,5 @@
 // Vendored from mlxforge src/tokenizer/bpe.h; upstream fixes must be ported
-// manually. The GGUF factory was dropped (imagerr loads safetensors only).
+// manually. The GGUF factory was dropped (pictor loads safetensors only).
 //
 // From-scratch byte-level BPE tokenizer (Llama-3.2 / Qwen families), built only
 // on nlohmann/json (no Rust / tokenizers-cpp). It reproduces the HF "fast"
@@ -22,7 +22,7 @@
 
 #include "tokenizer/encoder_backend.h"
 
-namespace imagerr {
+namespace pictor {
 
 // One concrete EncoderBackend: the byte-level BPE engine. The encode/decode/
 // vocab_size/special_ids overrides are the interface; is_supported/from_blob
@@ -76,4 +76,4 @@ class BpeTokenizer : public EncoderBackend {
   std::unordered_set<unsigned char>       special_first_bytes_;
 };
 
-}  // namespace imagerr
+}  // namespace pictor

@@ -60,7 +60,7 @@ FetchContent_Declare(
 # --- stb (single-header, public-domain image codecs) -------------------------
 # stb_image decodes JPEG/PNG input images (editing references); stb_image_write
 # encodes the generated PNGs. No CMakeLists upstream, so it is only populated
-# here (header-only); imagerr_core adds ${stb_SOURCE_DIR} to its private include
+# here (header-only); pictor_core adds ${stb_SOURCE_DIR} to its private include
 # path and one TU defines STB_IMAGE_IMPLEMENTATION / STB_IMAGE_WRITE_IMPLEMENTATION.
 FetchContent_Declare(
   stb

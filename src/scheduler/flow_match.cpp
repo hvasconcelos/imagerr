@@ -3,7 +3,7 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace imagerr {
+namespace pictor {
 
 float compute_empirical_mu(int image_seq_len, int num_steps) {
   // Constants verbatim from pipeline_flux2_klein.py (pinned SHA).
@@ -56,4 +56,4 @@ Schedule make_schedule(int num_steps, int image_seq_len, const SchedulerConfig& 
   return s;
 }
 
-}  // namespace imagerr
+}  // namespace pictor

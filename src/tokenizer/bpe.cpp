@@ -11,7 +11,7 @@
 #include "core/logging.h"
 #include "tokenizer/unicode_tables.h"
 
-namespace imagerr {
+namespace pictor {
 namespace {
 
 // --- UTF-8 <-> codepoint helpers --------------------------------------------
@@ -425,4 +425,4 @@ BpeTokenizer BpeTokenizer::from_blob(const std::string& tokenizer_json) {
   return t;
 }
 
-}  // namespace imagerr
+}  // namespace pictor

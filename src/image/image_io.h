@@ -9,7 +9,7 @@
 
 #include "mlx/mlx.h"
 
-namespace imagerr {
+namespace pictor {
 
 struct DecodedImage {
   int width = 0;
@@ -33,4 +33,4 @@ std::vector<uint8_t> encode_png(const uint8_t* rgb, int width, int height);
 // Convenience: write a PNG file.
 void write_png(const std::string& path, const uint8_t* rgb, int width, int height);
 
-}  // namespace imagerr
+}  // namespace pictor

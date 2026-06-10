@@ -19,7 +19,7 @@
 #include "tokenizer/tokenizer.h"
 #include "vae/vae.h"
 
-namespace imagerr {
+namespace pictor {
 
 struct GenerateOptions {
   int width = 1024;   // rounded down to a multiple of 16
@@ -90,4 +90,4 @@ mlx::core::array text_ids(int seq_len);
 // Reference image i (0-based): (10*(i+1), h, w, 0) -> (S, 4).
 mlx::core::array reference_ids(int latent_h, int latent_w, int ref_index);
 
-}  // namespace imagerr
+}  // namespace pictor

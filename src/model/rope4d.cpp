@@ -6,7 +6,7 @@
 
 namespace mx = mlx::core;
 
-namespace imagerr {
+namespace pictor {
 
 std::pair<mx::array, mx::array> rope4d_cos_sin(const mx::array& ids,
                                                const std::vector<int>& axes_dims, float theta) {
@@ -53,4 +53,4 @@ mx::array apply_rope4d(const mx::array& x, const mx::array& cos, const mx::array
   return mx::astype(mx::add(mx::multiply(xf, c), mx::multiply(rotated, si)), x.dtype());
 }
 
-}  // namespace imagerr
+}  // namespace pictor

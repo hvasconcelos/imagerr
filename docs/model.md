@@ -1,7 +1,7 @@
 # Model: FLUX.2 [klein] 4B
 
 Black Forest Labs' rectified-flow transformer (Apache 2.0), distilled to
-4 steps. imagerr loads the diffusers-layout repo
+4 steps. pictor loads the diffusers-layout repo
 `black-forest-labs/FLUX.2-klein-4B` as canonical:
 
 ```

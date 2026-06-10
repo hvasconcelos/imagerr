@@ -4,7 +4,7 @@
 #include <sstream>
 #include <stdexcept>
 
-namespace imagerr {
+namespace pictor {
 
 namespace {
 std::string read_file(const std::string& path) {
@@ -45,4 +45,4 @@ PaddedIds Tokenizer::encode_padded(const std::string& text, int max_len) const {
   return out;
 }
 
-}  // namespace imagerr
+}  // namespace pictor

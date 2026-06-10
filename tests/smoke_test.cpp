@@ -7,7 +7,7 @@
 namespace mx = mlx::core;
 
 TEST_CASE("smoke: version string is set") {
-  CHECK(std::string(imagerr::version()) == "0.1.0");
+  CHECK(std::string(pictor::version()) == "0.1.0");
 }
 
 TEST_CASE("smoke: mlx evaluates a trivial graph") {

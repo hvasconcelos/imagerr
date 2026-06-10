@@ -8,7 +8,7 @@
 #include "support/reference.h"
 #include "vae/vae.h"
 
-using namespace imagerr;
+using namespace pictor;
 namespace mx = mlx::core;
 
 TEST_CASE("vae: patchify/unpatchify round-trip and channel order") {
@@ -32,13 +32,13 @@ TEST_CASE("vae: patchify/unpatchify round-trip and channel order") {
   CHECK(v[4] == 1.0f);
 
   mx::array back = Vae::unpatchify(p);
-  imagerr::test::assert_close(back, z, 0.0f, 0.0f);
+  pictor::test::assert_close(back, z, 0.0f, 0.0f);
 }
 
 TEST_CASE("vae: decode matches diffusers (self-skips)") {
-  if (!imagerr::test::klein_model_ready()) return;
-  if (!imagerr::test::has_fixture("vae_decode.npy")) return;
-  const std::string dir = IMAGERR_MODEL_DIR_KLEIN;
+  if (!pictor::test::klein_model_ready()) return;
+  if (!pictor::test::has_fixture("vae_decode.npy")) return;
+  const std::string dir = PICTOR_MODEL_DIR_KLEIN;
 
   auto cfg = PipelineConfig::from_dir(dir);
   LoadOptions opts;
@@ -49,7 +49,7 @@ TEST_CASE("vae: decode matches diffusers (self-skips)") {
   // final packed latents on the (16, 16) fixture grid, BN-denormalize,
   // unpatchify. (latents_unpacked.npy is the *decoder module* input, i.e.
   // post post_quant_conv — feeding it to decode() would apply pqc twice.)
-  mx::array packed = mx::astype(imagerr::test::load_npy("latents_step3.npy"), mx::float32);
+  mx::array packed = mx::astype(pictor::test::load_npy("latents_step3.npy"), mx::float32);
   const int side = 16;
   mx::array z = mx::transpose(
       mx::reshape(packed, {1, side, side, packed.shape()[2]}), {0, 3, 1, 2});
@@ -57,26 +57,26 @@ TEST_CASE("vae: decode matches diffusers (self-skips)") {
 
   mx::array img = vae.decode(z);
   mx::eval(img);
-  imagerr::test::assert_close(img, imagerr::test::load_npy("vae_decode.npy"), 3e-2f, 3e-2f);
+  pictor::test::assert_close(img, pictor::test::load_npy("vae_decode.npy"), 3e-2f, 3e-2f);
 }
 
 TEST_CASE("vae: encode posterior mean matches diffusers (self-skips)") {
-  if (!imagerr::test::klein_model_ready()) return;
-  if (!imagerr::test::has_fixture("edit_ref_latents_mode.npy")) return;
-  if (!imagerr::test::has_fixture("edit_vae_encode_input.npy")) return;
-  const std::string dir = IMAGERR_MODEL_DIR_KLEIN;
+  if (!pictor::test::klein_model_ready()) return;
+  if (!pictor::test::has_fixture("edit_ref_latents_mode.npy")) return;
+  if (!pictor::test::has_fixture("edit_vae_encode_input.npy")) return;
+  const std::string dir = PICTOR_MODEL_DIR_KLEIN;
 
   auto cfg = PipelineConfig::from_dir(dir);
   LoadOptions opts;
   opts.cast_dtype = mx::float32;
   Vae vae(cfg.vae, load_weights(dir + "/vae", opts));
 
-  mx::array image = imagerr::test::load_npy("edit_vae_encode_input.npy");
+  mx::array image = pictor::test::load_npy("edit_vae_encode_input.npy");
   mx::array mean = vae.encode_mode(image);
   mx::eval(mean);
   // The torch reference encodes in bf16 (the pipeline's vae dtype) while this
   // engine encodes fp32 (force_upcast) — gate statistically like the other
   // deep stacks.
-  imagerr::test::assert_stats(mean, imagerr::test::load_npy("edit_ref_latents_mode.npy"),
+  pictor::test::assert_stats(mean, pictor::test::load_npy("edit_ref_latents_mode.npy"),
                               0.999f, 0.05f);
 }

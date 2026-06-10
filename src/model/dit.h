@@ -20,7 +20,7 @@
 #include "core/weights.h"
 #include "mlx/mlx.h"
 
-namespace imagerr {
+namespace pictor {
 
 class Flux2Dit {
  public:
@@ -59,4 +59,4 @@ class Flux2Dit {
   Weights w_;
 };
 
-}  // namespace imagerr
+}  // namespace pictor

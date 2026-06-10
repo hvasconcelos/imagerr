@@ -1,8 +1,8 @@
-// imagerr HTTP server harness — OpenAI Images API shape on cpp-httplib.
+// pictor HTTP server harness — OpenAI Images API shape on cpp-httplib.
 // A QA harness on the engine, not part of the shipped library (mlxforge's
 // "the library is the product" philosophy).
 //
-//   imagerr [--model SPEC] [--host 127.0.0.1] [--port 8080]
+//   pictor [--model SPEC] [--host 127.0.0.1] [--port 8080]
 //
 // Endpoints:
 //   POST /v1/images/generations  {"prompt", "n", "size", "seed", "steps",
@@ -26,7 +26,7 @@
 #include "image/image_io.h"
 #include "runtime/engine.h"
 
-using namespace imagerr;
+using namespace pictor;
 using nlohmann::json;
 
 namespace {
@@ -134,7 +134,7 @@ int main(int argc, char** argv) {
     else if (a == "--port")
       port = std::stoi(next());
     else {
-      std::fprintf(stderr, "usage: imagerr [--model SPEC] [--host HOST] [--port PORT]\n");
+      std::fprintf(stderr, "usage: pictor [--model SPEC] [--host HOST] [--port PORT]\n");
       return 2;
     }
   }
@@ -158,7 +158,7 @@ int main(int argc, char** argv) {
     res.set_content(json{{"object", "list"},
                          {"data", json::array({{{"id", model},
                                                 {"object", "model"},
-                                                {"owned_by", "imagerr"}}})}}
+                                                {"owned_by", "pictor"}}})}}
                         .dump(),
                     "application/json");
   });
@@ -227,9 +227,9 @@ int main(int argc, char** argv) {
     }
   });
 
-  log::info("imagerr server: model '{}' on http://{}:{}", model, host, port);
+  log::info("pictor server: model '{}' on http://{}:{}", model, host, port);
   if (!server.listen(host, port)) {
-    log::error("imagerr server: failed to bind {}:{}", host, port);
+    log::error("pictor server: failed to bind {}:{}", host, port);
     return 1;
   }
   return 0;

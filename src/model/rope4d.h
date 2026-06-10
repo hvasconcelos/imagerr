@@ -17,7 +17,7 @@
 
 #include "mlx/mlx.h"
 
-namespace imagerr {
+namespace pictor {
 
 // Build {cos, sin}, each (S, head_dim) float32, from integer ids (S, 4).
 std::pair<mlx::core::array, mlx::core::array> rope4d_cos_sin(
@@ -28,4 +28,4 @@ std::pair<mlx::core::array, mlx::core::array> rope4d_cos_sin(
 mlx::core::array apply_rope4d(const mlx::core::array& x, const mlx::core::array& cos,
                               const mlx::core::array& sin);
 
-}  // namespace imagerr
+}  // namespace pictor

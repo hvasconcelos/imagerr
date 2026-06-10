@@ -81,12 +81,12 @@ ctest --test-dir build --output-on-failure
 ```
 
 43 tests. Model-dependent tests self-skip while the snapshot is incomplete
-(`imagerr::test::klein_model_ready()`); fixture-dependent tests self-skip
+(`pictor::test::klein_model_ready()`); fixture-dependent tests self-skip
 until the dump has run (`has_fixture()`). With both present, nothing skips.
 
 ## Debugging divergences
 
-Set `IMAGERR_DEBUG_DUMP=/some/dir` and run the test binary: the opt-in
+Set `PICTOR_DEBUG_DUMP=/some/dir` and run the test binary: the opt-in
 `debug: dump cpp stage outputs` case writes the C++ engine's stage outputs as
 `.npy` (`cpp_text_emb.npy`, `cpp_dit_out_step0.npy`, …) so they can be
 compared offline with numpy (correlation, error percentiles, where in the

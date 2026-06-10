@@ -12,7 +12,7 @@
 #include "core/weights.h"
 #include "mlx/mlx.h"
 
-namespace imagerr {
+namespace pictor {
 
 class Vae {
  public:
@@ -47,4 +47,4 @@ class Vae {
   Weights w_;
 };
 
-}  // namespace imagerr
+}  // namespace pictor

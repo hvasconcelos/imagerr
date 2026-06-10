@@ -11,7 +11,7 @@
 
 namespace mx = mlx::core;
 
-namespace imagerr {
+namespace pictor {
 
 Qwen3Encoder::Qwen3Encoder(TextEncoderConfig cfg, Weights weights)
     : cfg_(cfg), w_(std::move(weights)) {
@@ -120,4 +120,4 @@ mx::array Qwen3Encoder::encode(const std::vector<int>& ids, int n_real,
   return mx::concatenate(hidden_states(ids, n_real, taps), /*axis=*/-1);
 }
 
-}  // namespace imagerr
+}  // namespace pictor

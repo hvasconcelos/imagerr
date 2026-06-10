@@ -6,7 +6,7 @@
 #include "support/reference.h"
 #include "tokenizer/tokenizer.h"
 
-using namespace imagerr;
+using namespace pictor;
 
 TEST_CASE("tokenizer: chat prompt renders the klein template") {
   CHECK(Tokenizer::render_chat_prompt("hi") ==
@@ -14,7 +14,7 @@ TEST_CASE("tokenizer: chat prompt renders the klein template") {
 }
 
 TEST_CASE("tokenizer: encodes + pads byte-identically to the pipeline (self-skips)") {
-  const std::string dir = IMAGERR_MODEL_DIR_KLEIN;
+  const std::string dir = PICTOR_MODEL_DIR_KLEIN;
   if (dir.empty()) return;  // model not downloaded; skip
 
   auto tok = Tokenizer::from_model_dir(dir);
@@ -29,10 +29,10 @@ TEST_CASE("tokenizer: encodes + pads byte-identically to the pipeline (self-skip
   CHECK(tok.decode(ids) == "a photo of a red cube on a blue table");
 
   // Golden gate: the exact padded ids the pipeline fed Qwen3 (chat_ids.npy).
-  if (!imagerr::test::has_fixture("chat_ids.npy")) return;  // fixtures not dumped yet
-  auto expected = imagerr::test::load_token_ids("chat_ids.npy");
+  if (!pictor::test::has_fixture("chat_ids.npy")) return;  // fixtures not dumped yet
+  auto expected = pictor::test::load_token_ids("chat_ids.npy");
   auto padded =
       tok.encode_padded(Tokenizer::render_chat_prompt("a photo of a red cube on a blue table"),
                         static_cast<int>(expected.size()));
-  imagerr::test::assert_tokens_equal(padded.ids, expected);
+  pictor::test::assert_tokens_equal(padded.ids, expected);
 }

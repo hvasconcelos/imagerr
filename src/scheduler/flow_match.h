@@ -10,7 +10,7 @@
 
 #include "core/config.h"
 
-namespace imagerr {
+namespace pictor {
 
 struct Schedule {
   std::vector<float> sigmas;     // num_steps + 1 (terminal 0.0 appended)
@@ -31,4 +31,4 @@ float compute_empirical_mu(int image_seq_len, int num_steps);
 // shifted by mu (use_dynamic_shifting) or statically by cfg.shift otherwise.
 Schedule make_schedule(int num_steps, int image_seq_len, const SchedulerConfig& cfg);
 
-}  // namespace imagerr
+}  // namespace pictor

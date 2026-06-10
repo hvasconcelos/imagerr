@@ -7,7 +7,7 @@
 #include "scheduler/flow_match.h"
 #include "support/reference.h"
 
-using namespace imagerr;
+using namespace pictor;
 
 namespace {
 SchedulerConfig klein_scheduler_config() {
@@ -50,13 +50,13 @@ TEST_CASE("scheduler: schedule shape and endpoints") {
 }
 
 TEST_CASE("scheduler: matches the diffusers fixtures exactly (self-skips)") {
-  if (!imagerr::test::has_fixture("sigmas.npy")) return;
+  if (!pictor::test::has_fixture("sigmas.npy")) return;
 
   // The fixture run: 256x256 -> 16x16 = 256 image tokens, 4 steps.
   auto s = make_schedule(4, 256, klein_scheduler_config());
 
-  auto expected_sigmas = imagerr::test::load_npy("sigmas.npy");
-  auto expected_timesteps = imagerr::test::load_npy("timesteps.npy");
+  auto expected_sigmas = pictor::test::load_npy("sigmas.npy");
+  auto expected_timesteps = pictor::test::load_npy("timesteps.npy");
 
   REQUIRE(static_cast<size_t>(expected_sigmas.size()) == s.sigmas.size());
   REQUIRE(static_cast<size_t>(expected_timesteps.size()) == s.timesteps.size());
@@ -65,6 +65,6 @@ TEST_CASE("scheduler: matches the diffusers fixtures exactly (self-skips)") {
   mx::array actual_sigmas(s.sigmas.data(), {static_cast<int>(s.sigmas.size())});
   mx::array actual_timesteps(s.timesteps.data(), {static_cast<int>(s.timesteps.size())});
   // fp32 pure math: tight tolerance.
-  imagerr::test::assert_close(actual_sigmas, expected_sigmas, 1e-6f, 1e-6f);
-  imagerr::test::assert_close(actual_timesteps, expected_timesteps, 1e-6f, 1e-3f);
+  pictor::test::assert_close(actual_sigmas, expected_sigmas, 1e-6f, 1e-6f);
+  pictor::test::assert_close(actual_timesteps, expected_timesteps, 1e-6f, 1e-3f);
 }

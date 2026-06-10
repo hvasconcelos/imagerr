@@ -1,13 +1,13 @@
 # Architecture
 
-imagerr is a from-scratch C++17 inference engine for **FLUX.2 [klein] 4B** on
+pictor is a from-scratch C++17 inference engine for **FLUX.2 [klein] 4B** on
 Apple MLX (Metal). One checkpoint covers text→image, instruction editing, and
 multi-reference generation, step-distilled to 4 denoising steps with no
 classifier-free guidance.
 
-**The library is the product.** `libimagerr.dylib` exposes a stable C ABI
-(`src/capi/imagerr.h`); the CLI (`imagerr-cli`) and the HTTP server
-(`imagerr`) are QA harnesses built on the same engine and excluded from the
+**The library is the product.** `libpictor.dylib` exposes a stable C ABI
+(`src/capi/pictor.h`); the CLI (`pictor-cli`) and the HTTP server
+(`pictor`) are QA harnesses built on the same engine and excluded from the
 released artifact.
 
 ## Component map
@@ -61,7 +61,7 @@ latents ─> unpack ─> BN denorm ─> unpatchify ─> VAE decode ─> RGB8 PNG
 
 **One GPU worker thread owns every MLX array.** MLX arrays are thread-bound,
 so the `Engine` loads the `Pipeline` on its worker thread and runs every job
-there. Callers (`imagerr_generate`/`imagerr_edit`, the server handlers)
+there. Callers (`pictor_generate`/`pictor_edit`, the server handlers)
 submit jobs through a mutex/condvar queue and block on a future. Progress
 callbacks fire on the worker thread between denoise steps; returning non-zero
 cancels the job. Requests serialize — one image generates at a time.

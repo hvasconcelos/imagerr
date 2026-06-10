@@ -7,7 +7,7 @@
 #include "runtime/pipeline.h"
 #include "support/reference.h"
 
-using namespace imagerr;
+using namespace pictor;
 namespace mx = mlx::core;
 
 TEST_CASE("pipeline: position id builders") {
@@ -41,9 +41,9 @@ TEST_CASE("pipeline: position id builders") {
 }
 
 TEST_CASE("pipeline: ids match the diffusers fixtures (self-skips)") {
-  if (!imagerr::test::has_fixture("img_ids.npy")) return;
+  if (!pictor::test::has_fixture("img_ids.npy")) return;
 
-  mx::array expected_img = imagerr::test::load_npy("img_ids.npy");
+  mx::array expected_img = pictor::test::load_npy("img_ids.npy");
   if (expected_img.ndim() == 3) {
     expected_img = mx::squeeze(
         mx::slice(expected_img, {0, 0, 0},
@@ -52,32 +52,32 @@ TEST_CASE("pipeline: ids match the diffusers fixtures (self-skips)") {
   const int S = expected_img.shape()[0];
   const int side = static_cast<int>(std::round(std::sqrt(static_cast<double>(S))));
   REQUIRE(side * side == S);  // the text->image fixture grid is square
-  imagerr::test::assert_close(mx::astype(latent_ids(side, side), mx::float32),
+  pictor::test::assert_close(mx::astype(latent_ids(side, side), mx::float32),
                               mx::astype(expected_img, mx::float32), 0.0f, 0.0f);
 
-  mx::array expected_txt = imagerr::test::load_npy("txt_ids.npy");
+  mx::array expected_txt = pictor::test::load_npy("txt_ids.npy");
   if (expected_txt.ndim() == 3) {
     expected_txt = mx::squeeze(
         mx::slice(expected_txt, {0, 0, 0},
                   {1, expected_txt.shape()[1], expected_txt.shape()[2]}), 0);
   }
-  imagerr::test::assert_close(mx::astype(text_ids(expected_txt.shape()[0]), mx::float32),
+  pictor::test::assert_close(mx::astype(text_ids(expected_txt.shape()[0]), mx::float32),
                               mx::astype(expected_txt, mx::float32), 0.0f, 0.0f);
 }
 
 TEST_CASE("pipeline: fixture-noise trajectory matches diffusers (self-skips)") {
-  if (!imagerr::test::klein_model_ready()) return;
-  if (!imagerr::test::has_fixture("latents_step3.npy")) return;
-  const std::string dir = IMAGERR_MODEL_DIR_KLEIN;
+  if (!pictor::test::klein_model_ready()) return;
+  if (!pictor::test::has_fixture("latents_step3.npy")) return;
+  const std::string dir = PICTOR_MODEL_DIR_KLEIN;
 
   Pipeline pipe = Pipeline::load(dir);
 
-  mx::array init = imagerr::test::load_npy("init_latents.npy");
+  mx::array init = pictor::test::load_npy("init_latents.npy");
   const int S = init.shape()[1];
   const int side = static_cast<int>(std::round(std::sqrt(static_cast<double>(S))));
   REQUIRE(side * side == S);
 
-  mx::array text_emb = imagerr::test::load_npy("text_emb.npy");
+  mx::array text_emb = pictor::test::load_npy("text_emb.npy");
 
   GenerateOptions opts;
   opts.steps = 4;
@@ -88,6 +88,6 @@ TEST_CASE("pipeline: fixture-noise trajectory matches diffusers (self-skips)") {
 
   // Per-step error grows with bf16 accumulation; gate the final state
   // statistically (DiT-isolated: the text embedding comes from the fixture).
-  imagerr::test::assert_stats(latents, imagerr::test::load_npy("latents_step3.npy"), 0.995f,
+  pictor::test::assert_stats(latents, pictor::test::load_npy("latents_step3.npy"), 0.995f,
                               0.10f);
 }

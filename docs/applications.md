@@ -2,16 +2,16 @@
 
 The CLI and the HTTP server are development/QA harnesses on the engine. They
 build by default; release builds of the library can drop them
-(`-DIMAGERR_BUILD_CLI=OFF -DIMAGERR_BUILD_SERVER=OFF`, which also removes the
+(`-DPICTOR_BUILD_CLI=OFF -DPICTOR_BUILD_SERVER=OFF`, which also removes the
 cpp-httplib dependency entirely).
 
-## imagerr-cli
+## pictor-cli
 
 ```
-imagerr-cli generate "prompt" [--model SPEC] [--out FILE.png]
+pictor-cli generate "prompt" [--model SPEC] [--out FILE.png]
     [--size WxH] [--steps N] [--seed N] [--quantize 4|8]
-imagerr-cli edit "prompt" --image FILE [--image FILE]... [same flags]
-imagerr-cli dump-weights COMPONENT [--model SPEC]
+pictor-cli edit "prompt" --image FILE [--image FILE]... [same flags]
+pictor-cli dump-weights COMPONENT [--model SPEC]
 ```
 
 - `--model` accepts a local diffusers-layout directory or an HF repo id
@@ -30,15 +30,15 @@ imagerr-cli dump-weights COMPONENT [--model SPEC]
 Examples:
 
 ```sh
-build/imagerr-cli generate "a photo of a red cube on a blue table" --out cube.png
-build/imagerr-cli edit "make the cube green" --image cube.png --out green.png
-build/imagerr-cli generate "a castle at dawn" --size 1024x1024 --quantize 4
+build/pictor-cli generate "a photo of a red cube on a blue table" --out cube.png
+build/pictor-cli edit "make the cube green" --image cube.png --out green.png
+build/pictor-cli generate "a castle at dawn" --size 1024x1024 --quantize 4
 ```
 
-## imagerr (HTTP server)
+## pictor (HTTP server)
 
 ```
-imagerr [--model SPEC] [--host 127.0.0.1] [--port 8080]
+pictor [--model SPEC] [--host 127.0.0.1] [--port 8080]
 ```
 
 OpenAI Images API shape. Requests serialize onto the engine's single GPU

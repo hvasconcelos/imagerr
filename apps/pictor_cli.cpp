@@ -1,9 +1,9 @@
-// imagerr CLI harness: generate / edit / dump-weights.
+// pictor CLI harness: generate / edit / dump-weights.
 //
-//   imagerr-cli generate "a red cube" [--model SPEC] [--out out.png]
+//   pictor-cli generate "a red cube" [--model SPEC] [--out out.png]
 //       [--size 1024x1024] [--steps 4] [--seed 0]
-//   imagerr-cli edit "make it green" --image ref.png [--image ref2.png] ...
-//   imagerr-cli dump-weights <component>   # transformer|vae|text_encoder
+//   pictor-cli edit "make it green" --image ref.png [--image ref2.png] ...
+//   pictor-cli dump-weights <component>   # transformer|vae|text_encoder
 #include <cstdio>
 #include <cstring>
 #include <fstream>
@@ -17,7 +17,7 @@
 #include "image/image_io.h"
 #include "runtime/pipeline.h"
 
-using namespace imagerr;
+using namespace pictor;
 
 namespace {
 
@@ -26,10 +26,10 @@ constexpr const char* kDefaultModel = "black-forest-labs/FLUX.2-klein-4B";
 void usage() {
   std::fprintf(stderr,
                "usage:\n"
-               "  imagerr-cli generate \"prompt\" [--model SPEC] [--out FILE.png]\n"
+               "  pictor-cli generate \"prompt\" [--model SPEC] [--out FILE.png]\n"
                "      [--size WxH] [--steps N] [--seed N] [--quantize 4|8]\n"
-               "  imagerr-cli edit \"prompt\" --image FILE [--image FILE]... [same flags]\n"
-               "  imagerr-cli dump-weights COMPONENT [--model SPEC]\n");
+               "  pictor-cli edit \"prompt\" --image FILE [--image FILE]... [same flags]\n"
+               "  pictor-cli dump-weights COMPONENT [--model SPEC]\n");
 }
 
 std::vector<uint8_t> read_file(const std::string& path) {

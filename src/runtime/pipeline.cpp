@@ -9,7 +9,7 @@
 
 namespace mx = mlx::core;
 
-namespace imagerr {
+namespace pictor {
 
 namespace {
 constexpr auto kDtype = mx::bfloat16;
@@ -243,4 +243,4 @@ ImageResult Pipeline::edit(const std::string& prompt,
   return latents_to_image(latents, latent_h, latent_w);
 }
 
-}  // namespace imagerr
+}  // namespace pictor

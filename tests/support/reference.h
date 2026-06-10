@@ -1,6 +1,6 @@
 // golden-reference compare harness.
 // Vendored from mlxforge tests/support/reference.h; upstream fixes must be
-// ported manually. Simplified to imagerr's single fixture set.
+// ported manually. Simplified to pictor's single fixture set.
 //
 // Loads the .npy fixtures dumped by reference/dump_ref.py into MLX arrays and
 // asserts closeness (bf16 rel ~1e-2) or exact equality for token streams. The
@@ -20,13 +20,13 @@
 
 #include "mlx/mlx.h"
 
-namespace imagerr::test {
+namespace pictor::test {
 
 namespace mx = mlx::core;
 
 // Path to a committed reference fixture (reference/fixtures_klein4b/<name>).
 inline std::string ref_path(const std::string& name) {
-  return std::string(IMAGERR_REF_FIXTURES_DIR) + "/" + name;
+  return std::string(PICTOR_REF_FIXTURES_DIR) + "/" + name;
 }
 
 // Whether a committed fixture exists (the dump may not have run yet).
@@ -35,7 +35,7 @@ inline bool has_fixture(const std::string& name) { return std::ifstream(ref_path
 // Whether the klein snapshot is fully downloaded (all component weights
 // present) — guards integration tests against a download in flight.
 inline bool klein_model_ready() {
-  const std::string dir = IMAGERR_MODEL_DIR_KLEIN;
+  const std::string dir = PICTOR_MODEL_DIR_KLEIN;
   if (dir.empty()) return false;
   for (const char* f :
        {"/transformer/diffusion_pytorch_model.safetensors",
@@ -207,4 +207,4 @@ inline void assert_tokens_equal(const std::vector<int>& actual, const std::vecto
   CHECK(bad == -1);
 }
 
-}  // namespace imagerr::test
+}  // namespace pictor::test

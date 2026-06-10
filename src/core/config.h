@@ -15,7 +15,7 @@
 
 #include <nlohmann/json.hpp>
 
-namespace imagerr {
+namespace pictor {
 
 // Quantization parameters for one weight (group-quantized int packing).
 struct QuantParams {
@@ -119,4 +119,4 @@ VaeConfig parse_vae_config(const nlohmann::json& j);
 SchedulerConfig parse_scheduler_config(const nlohmann::json& j);
 TextEncoderConfig parse_text_encoder_config(const nlohmann::json& j);
 
-}  // namespace imagerr
+}  // namespace pictor

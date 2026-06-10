@@ -3,7 +3,7 @@
 
 #include "core/model_source.h"
 
-using namespace imagerr;
+using namespace pictor;
 
 TEST_CASE("model_source: repo id shape detection") {
   CHECK(looks_like_repo_id("black-forest-labs/FLUX.2-klein-4B"));
@@ -19,8 +19,8 @@ TEST_CASE("model_source: repo id shape detection") {
 
 TEST_CASE("model_source: is_model_dir wants model_index.json") {
   CHECK(!is_model_dir("/tmp"));
-  CHECK(!is_model_dir("/nonexistent-imagerr-test"));
-  const std::string dir = IMAGERR_MODEL_DIR_KLEIN;
+  CHECK(!is_model_dir("/nonexistent-pictor-test"));
+  const std::string dir = PICTOR_MODEL_DIR_KLEIN;
   if (!dir.empty()) CHECK(is_model_dir(dir));
 }
 

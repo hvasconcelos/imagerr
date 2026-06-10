@@ -3,7 +3,7 @@
 #include <fstream>
 #include <stdexcept>
 
-namespace imagerr {
+namespace pictor {
 
 namespace {
 
@@ -121,4 +121,4 @@ PipelineConfig PipelineConfig::from_dir(const std::string& model_dir) {
   return c;
 }
 
-}  // namespace imagerr
+}  // namespace pictor

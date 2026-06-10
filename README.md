@@ -1,4 +1,4 @@
-# imagerr
+# pictor
 
 On-device image generation for Apple Silicon: a from-scratch **C++17
 inference engine for FLUX.2 [klein] 4B** (Apache 2.0) on
@@ -6,13 +6,13 @@ inference engine for FLUX.2 [klein] 4B** (Apache 2.0) on
 **text→image**, **instruction editing**, and **multi-reference generation**,
 step-distilled to 4 denoising steps — no Python anywhere in the runtime.
 
-The product is **`libimagerr.dylib`**: a stable, append-only C ABI
-(`src/capi/imagerr.h`) for embedding in apps and language bindings. The CLI
+The product is **`libpictor.dylib`**: a stable, append-only C ABI
+(`src/capi/pictor.h`) for embedding in apps and language bindings. The CLI
 and the OpenAI-Images-API HTTP server are QA harnesses on the same engine.
 
 ```sh
-build/imagerr-cli generate "a photo of a red cube on a blue table" --out cube.png
-build/imagerr-cli edit "make the cube green" --image cube.png --out green.png
+build/pictor-cli generate "a photo of a red cube on a blue table" --out cube.png
+build/pictor-cli edit "make the cube green" --image cube.png --out green.png
 ```
 
 512×512 in ~8 s of denoising (4 steps) on an M-series machine; 1024×1024 in
@@ -31,9 +31,9 @@ Requires macOS on Apple Silicon and the Xcode Metal toolchain. All
 dependencies are FetchContent-pinned (MLX v0.31.2, doctest, spdlog, stb,
 cpp-httplib); nothing else to install.
 
-Targets: `libimagerr.dylib` (the product), `imagerr-cli`, `imagerr`
-(HTTP server), `imagerr_tests`. Lean release:
-`-DIMAGERR_BUILD_SERVER=OFF -DIMAGERR_BUILD_CLI=OFF`.
+Targets: `libpictor.dylib` (the product), `pictor-cli`, `pictor`
+(HTTP server), `pictor_tests`. Lean release:
+`-DPICTOR_BUILD_SERVER=OFF -DPICTOR_BUILD_CLI=OFF`.
 
 ## Use
 
@@ -42,17 +42,17 @@ from the HuggingFace cache when present).
 
 ```sh
 # text -> image
-build/imagerr-cli generate "a golden retriever wearing a wizard hat" \
+build/pictor-cli generate "a golden retriever wearing a wizard hat" \
   --size 1024x1024 --seed 42 --out puppy.png
 
 # editing / multi-reference (the output keeps the reference's size by default)
-build/imagerr-cli edit "make it watercolor" --image puppy.png --out wc.png
+build/pictor-cli edit "make it watercolor" --image puppy.png --out wc.png
 
 # 4-bit quantized (~5 GB resident)
-build/imagerr-cli generate "..." --quantize 4
+build/pictor-cli generate "..." --quantize 4
 
 # HTTP server (OpenAI Images API shape)
-build/imagerr --port 8080
+build/pictor --port 8080
 curl -s localhost:8080/v1/images/generations \
   -d '{"prompt":"a red cube on a blue table","seed":7}'
 ```
@@ -60,10 +60,10 @@ curl -s localhost:8080/v1/images/generations \
 C ABI in one breath:
 
 ```c
-imagerr_engine* e = imagerr_engine_create("black-forest-labs/FLUX.2-klein-4B", NULL, &err);
+pictor_engine* e = pictor_engine_create("black-forest-labs/FLUX.2-klein-4B", NULL, &err);
 unsigned char* pixels; int w, h;
-imagerr_generate(e, "a red cube", NULL, NULL, NULL, &pixels, &w, &h, &err);
-/* pixels: RGB8 w*h*3 — free with imagerr_pixels_free */
+pictor_generate(e, "a red cube", NULL, NULL, NULL, &pixels, &w, &h, &err);
+/* pixels: RGB8 w*h*3 — free with pictor_pixels_free */
 ```
 
 ## Correctness
@@ -91,5 +91,5 @@ diffusers sources and the fixture dump script.
 
 ## License
 
-imagerr code: © the imagerr project. FLUX.2 [klein] 4B weights: Apache 2.0
+pictor code: © the pictor project. FLUX.2 [klein] 4B weights: Apache 2.0
 (Black Forest Labs).

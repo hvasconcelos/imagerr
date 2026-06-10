@@ -10,7 +10,7 @@
 #include "support/reference.h"
 
 namespace mx = mlx::core;
-using namespace imagerr;
+using namespace pictor;
 
 TEST_CASE("weights: sanitize_key drops training buffers, keeps weights") {
   CHECK(sanitize_key("bn.num_batches_tracked") == std::nullopt);
@@ -47,7 +47,7 @@ TEST_CASE("weights: at() names the missing key") {
 }
 
 TEST_CASE("weights: loads the real klein vae component (self-skips if absent)") {
-  const std::string dir = IMAGERR_MODEL_DIR_KLEIN;
+  const std::string dir = PICTOR_MODEL_DIR_KLEIN;
   if (dir.empty()) return;  // model not downloaded; skip
   if (!std::ifstream(dir + "/vae/diffusion_pytorch_model.safetensors").good()) return;
 
@@ -68,8 +68,8 @@ TEST_CASE("weights: loads the real klein vae component (self-skips if absent)") 
 }
 
 TEST_CASE("weights: loads the sharded klein text encoder (self-skips if absent)") {
-  if (!imagerr::test::klein_model_ready()) return;
-  const std::string dir = IMAGERR_MODEL_DIR_KLEIN;
+  if (!pictor::test::klein_model_ready()) return;
+  const std::string dir = PICTOR_MODEL_DIR_KLEIN;
 
   Weights w = load_weights(dir + "/text_encoder");  // bf16 default
   CHECK(w.has("model.embed_tokens.weight"));

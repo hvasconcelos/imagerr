@@ -20,7 +20,7 @@
 
 namespace fs = std::filesystem;
 
-namespace imagerr {
+namespace pictor {
 
 namespace {
 
@@ -105,7 +105,7 @@ curl_slist* common_setup(CURL* h, const std::string& url) {
   curl_easy_setopt(h, CURLOPT_URL, url.c_str());
   curl_easy_setopt(h, CURLOPT_FOLLOWLOCATION, 1L);  // HF resolve -> CDN is cross-host
   curl_easy_setopt(h, CURLOPT_MAXREDIRS, 16L);
-  curl_easy_setopt(h, CURLOPT_USERAGENT, "imagerr/0.1");
+  curl_easy_setopt(h, CURLOPT_USERAGENT, "pictor/0.1");
   // Keep FAILONERROR off: we read CURLINFO_RESPONSE_CODE ourselves so we can give
   // gated (401/403) vs not-found (404) specific messages.
   curl_slist* headers = nullptr;
@@ -280,4 +280,4 @@ std::string hf_download_repo(const std::string& repo_id, const std::string& dest
   return final_dir.string();
 }
 
-}  // namespace imagerr
+}  // namespace pictor
