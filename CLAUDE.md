@@ -24,7 +24,8 @@ deliberately.
   RMSNorm, AdaLN modulation, 4-axis RoPE θ=2000 dims [32,32,32,32], in/out 128),
   `text_encoder/` (Qwen3-4B, taps hidden_states {9,18,27} → (B,512,7680)),
   `vae/` (KL /8, 32ch → 2×2 patchify → 128ch, eval-mode BatchNorm latent
-  normalization), `scheduler/` (FlowMatchEuler, exponential dynamic shift,
+  normalization), `scheduler/` (FlowMatchEuler, exponential dynamic shift with
+  the pipeline's `compute_empirical_mu` — NOT the generic `calculate_shift` —
   4 steps distilled, no CFG).
 - Position ids: text (0,0,0,ℓ); image (0,h,w,0); editing reference images
   t = 10·(i+1), sequence-concatenated after the target tokens.
