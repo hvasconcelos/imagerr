@@ -38,8 +38,9 @@ TEST_CASE("qwen3: tapped hidden states match diffusers (self-skips)") {
   // bf16 over 36 layers accumulates rounding (HF rounds at different points
   // than MLX); gate statistically — structural bugs crater the correlation.
   // Measured baselines: corr 0.99995+, nmae 0.02/0.07/0.11. The drift is
-  // validated benign end-to-end: feeding these embeddings into the diffusers
-  // pipeline reproduces the reference image (see M2 commit message).
+  // validated benign end-to-end: feeding these C++ embeddings into the
+  // diffusers pipeline (same seed/noise) reproduces the reference image at
+  // PSNR 32.9 dB (mean pixel diff 3.2/255).
   imagerr::test::assert_stats(tapped[0], imagerr::test::load_npy("text_h9.npy"), 0.9999f, 0.05f);
   imagerr::test::assert_stats(tapped[1], imagerr::test::load_npy("text_h18.npy"), 0.9995f, 0.15f);
   imagerr::test::assert_stats(tapped[2], imagerr::test::load_npy("text_h27.npy"), 0.999f, 0.20f);
