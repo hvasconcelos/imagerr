@@ -41,7 +41,7 @@ TEST_CASE("pipeline: position id builders") {
 }
 
 TEST_CASE("pipeline: ids match the diffusers fixtures (self-skips)") {
-  if (!std::ifstream(imagerr::test::ref_path("img_ids.npy")).good()) return;
+  if (!imagerr::test::has_fixture("img_ids.npy")) return;
 
   mx::array expected_img = imagerr::test::load_npy("img_ids.npy");
   if (expected_img.ndim() == 3) {
@@ -66,11 +66,9 @@ TEST_CASE("pipeline: ids match the diffusers fixtures (self-skips)") {
 }
 
 TEST_CASE("pipeline: fixture-noise trajectory matches diffusers (self-skips)") {
+  if (!imagerr::test::klein_model_ready()) return;
+  if (!imagerr::test::has_fixture("latents_step3.npy")) return;
   const std::string dir = IMAGERR_MODEL_DIR_KLEIN;
-  if (dir.empty()) return;
-  if (!std::ifstream(dir + "/transformer/diffusion_pytorch_model.safetensors").good()) return;
-  if (!std::ifstream(imagerr::test::ref_path("latents_step3.npy")).good()) return;
-  if (!std::ifstream(dir + "/text_encoder/model-00002-of-00002.safetensors").good()) return;
 
   Pipeline pipe = Pipeline::load(dir);
 

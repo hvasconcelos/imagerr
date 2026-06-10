@@ -14,14 +14,8 @@ using namespace imagerr;
 namespace mx = mlx::core;
 
 namespace {
-bool fixtures_ready() {
-  return std::ifstream(imagerr::test::ref_path("dit_out_step0.npy")).good();
-}
-bool model_ready() {
-  const std::string dir = IMAGERR_MODEL_DIR_KLEIN;
-  if (dir.empty()) return false;
-  return std::ifstream(dir + "/transformer/diffusion_pytorch_model.safetensors").good();
-}
+bool fixtures_ready() { return imagerr::test::has_fixture("dit_out_step0.npy"); }
+bool model_ready() { return imagerr::test::klein_model_ready(); }
 
 // txt/img ids fixtures are (B, S, 4); the rope builder wants (S, 4).
 mx::array load_ids(const std::string& name) {
@@ -35,7 +29,7 @@ mx::array load_ids(const std::string& name) {
 
 TEST_CASE("rope4d: cos/sin tables match diffusers (self-skips)") {
   if (!fixtures_ready()) return;
-  if (!std::ifstream(imagerr::test::ref_path("rope_cos.npy")).good()) return;
+  if (!imagerr::test::has_fixture("rope_cos.npy")) return;
 
   // The hooked Flux2PosEmbed call covers the image ids (or txt — shape tells).
   mx::array expected_cos = imagerr::test::load_npy("rope_cos.npy");

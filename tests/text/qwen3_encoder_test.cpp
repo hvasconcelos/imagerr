@@ -13,10 +13,10 @@ using namespace imagerr;
 namespace mx = mlx::core;
 
 TEST_CASE("qwen3: tapped hidden states match diffusers (self-skips)") {
+  if (!imagerr::test::klein_model_ready()) return;
+  if (!imagerr::test::has_fixture("chat_ids.npy")) return;
+  if (!imagerr::test::has_fixture("text_emb.npy")) return;
   const std::string dir = IMAGERR_MODEL_DIR_KLEIN;
-  if (dir.empty()) return;
-  if (!std::ifstream(dir + "/text_encoder/model-00002-of-00002.safetensors").good()) return;
-  if (!std::ifstream(imagerr::test::ref_path("chat_ids.npy")).good()) return;
 
   auto cfg = PipelineConfig::from_dir(dir);
   Qwen3Encoder enc(cfg.text_encoder, load_weights(dir + "/text_encoder"));

@@ -7,6 +7,7 @@
 
 #include "core/weights.h"
 #include "mlx/mlx.h"
+#include "support/reference.h"
 
 namespace mx = mlx::core;
 using namespace imagerr;
@@ -48,6 +49,7 @@ TEST_CASE("weights: at() names the missing key") {
 TEST_CASE("weights: loads the real klein vae component (self-skips if absent)") {
   const std::string dir = IMAGERR_MODEL_DIR_KLEIN;
   if (dir.empty()) return;  // model not downloaded; skip
+  if (!std::ifstream(dir + "/vae/diffusion_pytorch_model.safetensors").good()) return;
 
   // fp32 load (the VAE runs upcast).
   LoadOptions opts;
@@ -66,10 +68,8 @@ TEST_CASE("weights: loads the real klein vae component (self-skips if absent)") 
 }
 
 TEST_CASE("weights: loads the sharded klein text encoder (self-skips if absent)") {
+  if (!imagerr::test::klein_model_ready()) return;
   const std::string dir = IMAGERR_MODEL_DIR_KLEIN;
-  if (dir.empty()) return;
-  // Skip while a download is in flight (index present, shards not yet).
-  if (!std::ifstream(dir + "/text_encoder/model-00002-of-00002.safetensors").good()) return;
 
   Weights w = load_weights(dir + "/text_encoder");  // bf16 default
   CHECK(w.has("model.embed_tokens.weight"));

@@ -36,9 +36,9 @@ TEST_CASE("vae: patchify/unpatchify round-trip and channel order") {
 }
 
 TEST_CASE("vae: decode matches diffusers (self-skips)") {
+  if (!imagerr::test::klein_model_ready()) return;
+  if (!imagerr::test::has_fixture("vae_decode.npy")) return;
   const std::string dir = IMAGERR_MODEL_DIR_KLEIN;
-  if (dir.empty()) return;
-  if (!std::ifstream(imagerr::test::ref_path("vae_decode.npy")).good()) return;
 
   auto cfg = PipelineConfig::from_dir(dir);
   LoadOptions opts;
@@ -54,10 +54,10 @@ TEST_CASE("vae: decode matches diffusers (self-skips)") {
 }
 
 TEST_CASE("vae: encode posterior mean matches diffusers (self-skips)") {
+  if (!imagerr::test::klein_model_ready()) return;
+  if (!imagerr::test::has_fixture("edit_ref_latents_mode.npy")) return;
+  if (!imagerr::test::has_fixture("edit_vae_encode_input.npy")) return;
   const std::string dir = IMAGERR_MODEL_DIR_KLEIN;
-  if (dir.empty()) return;
-  if (!std::ifstream(imagerr::test::ref_path("edit_ref_latents_mode.npy")).good()) return;
-  if (!std::ifstream(imagerr::test::ref_path("edit_vae_encode_input.npy")).good()) return;
 
   auto cfg = PipelineConfig::from_dir(dir);
   LoadOptions opts;

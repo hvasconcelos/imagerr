@@ -29,8 +29,7 @@ TEST_CASE("tokenizer: encodes + pads byte-identically to the pipeline (self-skip
   CHECK(tok.decode(ids) == "a photo of a red cube on a blue table");
 
   // Golden gate: the exact padded ids the pipeline fed Qwen3 (chat_ids.npy).
-  std::ifstream fixture(imagerr::test::ref_path("chat_ids.npy"));
-  if (!fixture.good()) return;  // fixtures not dumped yet; skip
+  if (!imagerr::test::has_fixture("chat_ids.npy")) return;  // fixtures not dumped yet
   auto expected = imagerr::test::load_token_ids("chat_ids.npy");
   auto padded =
       tok.encode_padded(Tokenizer::render_chat_prompt("a photo of a red cube on a blue table"),

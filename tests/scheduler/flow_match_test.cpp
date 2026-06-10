@@ -50,7 +50,7 @@ TEST_CASE("scheduler: schedule shape and endpoints") {
 }
 
 TEST_CASE("scheduler: matches the diffusers fixtures exactly (self-skips)") {
-  if (!std::ifstream(imagerr::test::ref_path("sigmas.npy")).good()) return;
+  if (!imagerr::test::has_fixture("sigmas.npy")) return;
 
   // The fixture run: 256x256 -> 16x16 = 256 image tokens, 4 steps.
   auto s = make_schedule(4, 256, klein_scheduler_config());

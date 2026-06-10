@@ -15,6 +15,10 @@ add_executable(imagerr_tests
   model/dit_test.cpp
   vae/vae_test.cpp
   runtime/pipeline_test.cpp
+  # The C ABI is compiled directly into the test binary (it is otherwise only
+  # in the shared library), so capi_test can drive the engine through imagerr.h.
+  ${CMAKE_SOURCE_DIR}/src/capi/imagerr.cpp
+  capi/capi_test.cpp
 )
 target_include_directories(imagerr_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(imagerr_tests PRIVATE doctest::doctest imagerr_core)

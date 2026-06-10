@@ -11,6 +11,7 @@
 
 #include <cmath>
 #include <cstdint>
+#include <fstream>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -26,6 +27,24 @@ namespace mx = mlx::core;
 // Path to a committed reference fixture (reference/fixtures_klein4b/<name>).
 inline std::string ref_path(const std::string& name) {
   return std::string(IMAGERR_REF_FIXTURES_DIR) + "/" + name;
+}
+
+// Whether a committed fixture exists (the dump may not have run yet).
+inline bool has_fixture(const std::string& name) { return std::ifstream(ref_path(name)).good(); }
+
+// Whether the klein snapshot is fully downloaded (all component weights
+// present) — guards integration tests against a download in flight.
+inline bool klein_model_ready() {
+  const std::string dir = IMAGERR_MODEL_DIR_KLEIN;
+  if (dir.empty()) return false;
+  for (const char* f :
+       {"/transformer/diffusion_pytorch_model.safetensors",
+        "/text_encoder/model-00001-of-00002.safetensors",
+        "/text_encoder/model-00002-of-00002.safetensors",
+        "/vae/diffusion_pytorch_model.safetensors", "/tokenizer/tokenizer.json"}) {
+    if (!std::ifstream(dir + f).good()) return false;
+  }
+  return true;
 }
 
 // Load a .npy fixture as an MLX array (dtype preserved).
