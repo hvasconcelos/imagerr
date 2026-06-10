@@ -1,0 +1,9 @@
+build*/
+.cache/
+.DS_Store
+reference/.venv/
+__pycache__/
+*.pyc
+out/
+*.png
+!reference/fixtures_klein4b/*.png
