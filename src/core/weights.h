@@ -6,6 +6,7 @@
 // are cast to bf16 by default (the checkpoint/compute dtype).
 #pragma once
 
+#include <functional>
 #include <optional>
 #include <string>
 #include <unordered_map>
@@ -67,5 +68,14 @@ struct Weights {
 // ("diffusion_pytorch_model") or transformers ("model") basename. Throws if no
 // safetensors are found.
 Weights load_weights(const std::string& component_dir, const LoadOptions& opts = {});
+
+// Quantize-at-load (M7): group-quantize every eligible 2D ".weight" tensor
+// in-place with mx::quantize (affine, group_size from `params`), replacing the
+// dense tensor with the packed weight + ".scales"/".biases" siblings and
+// recording `params` in `quant`. `eligible` filters by canonical key; tensors
+// whose last dim is not divisible by the group size are left dense. Returns
+// the number of quantized weights.
+size_t quantize_weights(Weights& w, const QuantParams& params,
+                        const std::function<bool(const std::string&)>& eligible);
 
 }  // namespace imagerr

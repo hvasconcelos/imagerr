@@ -27,7 +27,7 @@ void usage() {
   std::fprintf(stderr,
                "usage:\n"
                "  imagerr-cli generate \"prompt\" [--model SPEC] [--out FILE.png]\n"
-               "      [--size WxH] [--steps N] [--seed N]\n"
+               "      [--size WxH] [--steps N] [--seed N] [--quantize 4|8]\n"
                "  imagerr-cli edit \"prompt\" --image FILE [--image FILE]... [same flags]\n"
                "  imagerr-cli dump-weights COMPONENT [--model SPEC]\n");
 }
@@ -52,6 +52,7 @@ int main(int argc, char** argv) {
   std::string prompt;
   std::string out_path = "out.png";
   std::vector<std::string> image_paths;
+  int quantize_bits = 0;
   GenerateOptions opts;
 
   for (int i = 2; i < argc; ++i) {
@@ -66,6 +67,8 @@ int main(int argc, char** argv) {
       out_path = next();
     } else if (a == "--image") {
       image_paths.push_back(next());
+    } else if (a == "--quantize") {
+      quantize_bits = std::stoi(next());
     } else if (a == "--steps") {
       opts.steps = std::stoi(next());
     } else if (a == "--seed") {
@@ -101,7 +104,7 @@ int main(int argc, char** argv) {
     }
     if (prompt.empty()) throw std::runtime_error("missing prompt");
 
-    Pipeline pipe = Pipeline::load(dir);
+    Pipeline pipe = Pipeline::load(dir, quantize_bits);
     opts.progress = [](int step, int total) {
       std::fprintf(stderr, "step %d/%d\n", step, total);
       return true;

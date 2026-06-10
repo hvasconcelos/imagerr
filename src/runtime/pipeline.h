@@ -42,7 +42,10 @@ struct ImageResult {
 class Pipeline {
  public:
   // Load every component from a resolved diffusers-layout model directory.
-  static Pipeline load(const std::string& model_dir);
+  // quantize_bits: 0 = checkpoint dtype; 4/8 = quantize the DiT + text-encoder
+  // linears at load (mx::quantize, group 64). The VAE, embedders, modulation
+  // and norms stay dense.
+  static Pipeline load(const std::string& model_dir, int quantize_bits = 0);
 
   // Text -> image.
   ImageResult generate(const std::string& prompt, const GenerateOptions& opts) const;

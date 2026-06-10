@@ -9,6 +9,7 @@ add_executable(imagerr_tests
   core/weights_test.cpp
   core/model_source_test.cpp
   core/hf_download_test.cpp
+  core/quantize_test.cpp
   tokenizer/tokenizer_test.cpp
   scheduler/flow_match_test.cpp
   text/qwen3_encoder_test.cpp

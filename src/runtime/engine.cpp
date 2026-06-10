@@ -25,8 +25,7 @@ void Engine::worker_main(std::string model_spec, EngineOptions opts) {
   // The pipeline (and every MLX array) lives and dies on this thread.
   try {
     const std::string dir = resolve_model_dir(model_spec);
-    auto pipeline = std::make_unique<Pipeline>(Pipeline::load(dir));
-    (void)opts;  // quantize_bits lands with M7
+    auto pipeline = std::make_unique<Pipeline>(Pipeline::load(dir, opts.quantize_bits));
     {
       std::lock_guard<std::mutex> lock(mu_);
       model_dir_ = dir;

@@ -174,4 +174,36 @@ Weights load_weights(const std::string& component_dir, const LoadOptions& opts) 
   return w;
 }
 
+size_t quantize_weights(Weights& w, const QuantParams& params,
+                        const std::function<bool(const std::string&)>& eligible) {
+  static const std::string kWeightSuffix = ".weight";
+  std::vector<std::string> keys;
+  for (const auto& [key, arr] : w.tensors) {
+    if (!ends_with(key, kWeightSuffix)) continue;
+    if (arr.ndim() != 2) continue;  // linears only — convs/norms/vectors stay dense
+    if (arr.shape().back() % params.group_size != 0) continue;
+    if (!mx::issubdtype(arr.dtype(), mx::floating)) continue;  // already packed
+    const std::string base = key.substr(0, key.size() - kWeightSuffix.size());
+    if (w.tensors.count(base + ".scales")) continue;  // pre-quantized
+    if (!eligible(key)) continue;
+    keys.push_back(key);
+  }
+
+  for (const auto& key : keys) {
+    const std::string base = key.substr(0, key.size() - kWeightSuffix.size());
+    auto parts = mx::quantize(w.tensors.at(key), params.group_size, params.bits);
+    // affine mode: {packed weight, scales, biases}.
+    w.tensors.erase(key);
+    w.tensors.emplace(key, parts[0]);
+    w.tensors.emplace(base + ".scales", parts[1]);
+    w.tensors.emplace(base + ".biases", parts[2]);
+    w.quant.emplace(base, params);
+  }
+  if (!keys.empty()) {
+    log::info("weights: quantized {} linears to {}-bit (group {})", keys.size(), params.bits,
+              params.group_size);
+  }
+  return keys.size();
+}
+
 }  // namespace imagerr

@@ -69,15 +69,38 @@ Pipeline::Pipeline(PipelineConfig cfg, Tokenizer tok, Qwen3Encoder enc, Flux2Dit
       dit_(std::move(dit)),
       vae_(std::move(vae)) {}
 
-Pipeline Pipeline::load(const std::string& model_dir) {
+Pipeline Pipeline::load(const std::string& model_dir, int quantize_bits) {
   log::init();
+  if (quantize_bits != 0 && quantize_bits != 4 && quantize_bits != 8) {
+    throw std::runtime_error("pipeline: quantize_bits must be 0, 4 or 8");
+  }
   PipelineConfig cfg = PipelineConfig::from_dir(model_dir);
   Tokenizer tok = Tokenizer::from_model_dir(model_dir);
 
+  const QuantParams qp{/*group_size=*/64, /*bits=*/quantize_bits};
+
   log::info("pipeline: loading text encoder");
-  Qwen3Encoder enc(cfg.text_encoder, load_weights(model_dir + "/text_encoder"));
+  Weights enc_w = load_weights(model_dir + "/text_encoder");
+  if (quantize_bits) {
+    // Attention + MLP linears only; the embedding (also the tied head) and
+    // norms stay dense for quality.
+    quantize_weights(enc_w, qp, [](const std::string& key) {
+      return key.rfind("model.layers.", 0) == 0;
+    });
+  }
+  Qwen3Encoder enc(cfg.text_encoder, std::move(enc_w));
+
   log::info("pipeline: loading transformer");
-  Flux2Dit dit(cfg.transformer, load_weights(model_dir + "/transformer"));
+  Weights dit_w = load_weights(model_dir + "/transformer");
+  if (quantize_bits) {
+    // Block linears (~99% of DiT params). Embedders, timestep MLP, modulation
+    // and proj_out stay dense — small and modulation-critical.
+    quantize_weights(dit_w, qp, [](const std::string& key) {
+      return key.rfind("transformer_blocks.", 0) == 0 ||
+             key.rfind("single_transformer_blocks.", 0) == 0;
+    });
+  }
+  Flux2Dit dit(cfg.transformer, std::move(dit_w));
   log::info("pipeline: loading vae");
   LoadOptions vae_opts;
   vae_opts.cast_dtype = mx::float32;  // force_upcast
