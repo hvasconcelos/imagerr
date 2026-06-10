@@ -12,7 +12,7 @@ python3 -m venv reference/.venv
 reference/.venv/bin/pip install -U torch numpy pillow transformers accelerate sentencepiece
 # Flux2 support lives on diffusers main; pin the exact commit used for the
 # committed fixtures (recorded in fixtures_klein4b/manifest.json):
-reference/.venv/bin/pip install "git+https://github.com/huggingface/diffusers@<SHA>"
+reference/.venv/bin/pip install "git+https://github.com/huggingface/diffusers@0cc1cdb2ee2f2275ed7cf65ca8e6d6360e3b9139"
 ```
 
 ## Dump

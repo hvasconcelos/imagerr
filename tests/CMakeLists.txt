@@ -5,6 +5,11 @@ include(doctest)
 add_executable(imagerr_tests
   doctest_main.cpp
   smoke_test.cpp
+  core/config_test.cpp
+  core/weights_test.cpp
+  core/model_source_test.cpp
+  core/hf_download_test.cpp
+  tokenizer/tokenizer_test.cpp
 )
 target_include_directories(imagerr_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(imagerr_tests PRIVATE doctest::doctest imagerr_core)

@@ -43,6 +43,13 @@ endif()
 # every commit keeps this list building.
 add_library(imagerr_core STATIC
   src/core/version.cpp
+  src/core/config.cpp
+  src/core/env.cpp
+  src/core/logging.cpp
+  src/core/weights.cpp
+  src/core/model_source.cpp
+  src/tokenizer/bpe.cpp
+  src/tokenizer/tokenizer.cpp
 )
 target_include_directories(imagerr_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 # stb headers are used only inside src/image/image_io.cpp, so they stay a
@@ -55,6 +62,7 @@ set_target_properties(imagerr_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 if(IMAGERR_ENABLE_HF_DOWNLOAD)
   find_package(CURL REQUIRED)  # system libcurl (macOS SDK): HuggingFace model downloads
+  target_sources(imagerr_core PRIVATE src/core/hf_download.cpp)
   target_link_libraries(imagerr_core PRIVATE CURL::libcurl)  # client-only; no curl types in public headers
   target_compile_definitions(imagerr_core PRIVATE IMAGERR_ENABLE_HF_DOWNLOAD=1)
 endif()
